@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 arch()
     ->expect('App')
     ->toUseStrictTypes()
@@ -7,7 +9,6 @@ arch()
     ->toBeFinal()
     ->ignoring('App\Http\Controllers\Controller')
     ->not->toUse(['die', 'dd', 'dump']);
-
 
 arch()
     ->expect('App\Models')

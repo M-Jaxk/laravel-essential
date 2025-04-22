@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use Carbon\CarbonImmutable;
 use Date;
-use Illuminate\Database\Eloquent\Model;
+use Gate;
+use App\Models\Todo;
+use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
 final class AppServiceProvider extends ServiceProvider
@@ -26,8 +29,12 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::unguard();
-        Model::shouldBeStrict(! app()->isProduction());
+        Model::shouldBeStrict(!app()->isProduction());
         Date::use(CarbonImmutable::class);
         DB::prohibitDestructiveCommands(app()->isProduction());
+
+        // Gate::define('get-todos', function (User $user) {
+        //     return abort(403, 'Unauthorized action.');
+        // });
     }
 }
