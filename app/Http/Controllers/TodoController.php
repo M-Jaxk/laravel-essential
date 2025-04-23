@@ -1,21 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
-use Gate;
 use App\Models\Todo;
+use Gate;
 use Illuminate\Http\Request;
 
-class TodoController extends Controller
+final class TodoController extends Controller
 {
     public function __construct()
     {
         Gate::authorize('viewAny', Todo::class);
     }
+
     public function index()
     {
         Gate::authorize('view', Todo::class);
         $todos = Todo::get();
+
         return view('todo.index');
     }
 
