@@ -1,9 +1,7 @@
-@props(['method' => 'GET'])
-
-<form {{ $attributes->merge(['class' => 'max-w-2xl mx-auto space-y-6', 'method' => $method]) }}>
-    @if ($method !== 'GET')
+<form {{ $attributes->merge(['class' => 'max-w-2xl mx-auto space-y-6']) }}>
+    @if ($attributes->get('method', 'GET') !== 'GET')
         @csrf
-        @method($method)
+        @method($attributes->get('method'))
     @endif
     {{ $slot }}
 </form>
