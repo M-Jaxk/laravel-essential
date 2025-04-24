@@ -18,9 +18,11 @@ final class TodoController extends Controller
     public function index()
     {
         Gate::authorize('view', Todo::class);
-        $todos = Todo::get();
 
-        return view('todo.index');
+        return view('todo.index', [
+            'completedTodos' => Todo::query()->where('completed', true)->get(),
+            'incompleteTodos' => Todo::query()->where('completed', false)->get(),
+        ]);
     }
 
     /**
