@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Action\CreateTodoAction;
+use App\Http\Requests\CreateTodoRequest;
 use App\Models\Todo;
+use Exception;
 use Gate;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 final class TodoController extends Controller
@@ -36,14 +40,21 @@ final class TodoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CreateTodoRequest $createTodoRequest, CreateTodoAction $createTodoAction): RedirectResponse
     {
-        //
+        $data = $createTodoRequest->validated();
+        $data['completed'] = false;
+        $data['user_id'] = 2;
+        try {
+            $createTodoAction->execute($data);
+
+            return to_route('todos.index')->with('success', 'Todo created successfully');
+        } catch (Exception $exception) {
+            return redirect()->back()->withErrors(['error' => $exception->getMessage()]);
+        }
+
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Todo $todo)
     {
         return view('todo.show');
@@ -52,7 +63,7 @@ final class TodoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id): void
     {
         //
     }
@@ -60,7 +71,7 @@ final class TodoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): void
     {
         //
     }
@@ -68,8 +79,23 @@ final class TodoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id): void
     {
         //
+    }
+
+    public function markAsIncomplete(Todo $todo)
+    {
+        $todo->update(['completed' => false]);
+
+        return to_route('home');
+    }
+
+    public function markAsComplete(Todo $todo)
+    {
+        $todo->update(['completed' => true]);
+
+        return to_route('home');
+
     }
 }
