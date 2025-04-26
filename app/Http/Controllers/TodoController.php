@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Action\CreateTodoAction;
-use App\Http\Requests\CreateTodoRequest;
-use App\Models\Todo;
-use Exception;
 use Gate;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Todo;
 use Illuminate\Http\Request;
+use App\Action\CreateTodoAction;
+use App\Action\DeleteTodoAction;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\CreateTodoRequest;
 
 final class TodoController extends Controller
 {
@@ -47,10 +47,9 @@ final class TodoController extends Controller
         $data['user_id'] = 2;
         try {
             $createTodoAction->execute($data);
-
             return to_route('todos.index')->with('success', 'Todo created successfully');
-        } catch (Exception $exception) {
-            return redirect()->back()->withErrors(['error' => $exception->getMessage()]);
+        } catch (\Exception $exception) {
+            return redirect()->back()->with(['error' => $exception->getMessage()]);
         }
 
     }
@@ -79,9 +78,15 @@ final class TodoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): void
+    public function destroy(Todo $todo,DeleteTodoAction $deleteTodoAction): RedirectResponse
     {
-        //
+        // Gate::authorize('delete', $todo);
+        try {
+            $deleteTodoAction->execute($todo);
+            return to_route('home')->with('success', 'Todo deleted successfully');
+        } catch (\Exception $exception) {
+            return redirect()->back()->with(['error' => $exception->getMessage()]);
+        }
     }
 
     public function markAsIncomplete(Todo $todo)

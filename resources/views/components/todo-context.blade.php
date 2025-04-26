@@ -30,7 +30,8 @@
                     <button type="submit" class="bg-green-500 text-white px-3 py-1 rounded">Complete</button>
                 </form>
             @endif
-            <form action="/todos/{{ $todo->id }}/delete" method="POST" class="inline">
+            <form action="{{ route('todos.destroy', $todo->id) }}" method="POST" class="inline"
+                onsubmit="return confirm('Are you sure you want to delete this todo?');">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded">Delete</button>
@@ -69,8 +70,7 @@
                             class="bg-red-500 text-white px-3 py-1 rounded">Incomplete</button>
                     </template>
                     <template x-if="!todo.completed">
-                        <button x-data type="submit"
-                            class="bg-green-500 text-white px-3 py-1 rounded">Complete</button>
+                        <button x-data type="submit" class="bg-green-500 text-white px-3 py-1 rounded">Complete</button>
                     </template>
                     <form method="POST" class="inline">
                         @csrf
@@ -110,8 +110,7 @@
                             class="bg-red-500 text-white px-3 py-1 rounded">Incomplete</button>
                     </template>
                     <template x-if="!todo.completed">
-                        <button x-data type="submit"
-                            class="bg-green-500 text-white px-3 py-1 rounded">Complete</button>
+                        <button x-data type="submit" class="bg-green-500 text-white px-3 py-1 rounded">Complete</button>
                     </template>
                     <form method="POST" class="inline">
                         @csrf

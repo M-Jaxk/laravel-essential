@@ -15,7 +15,7 @@ return RectorConfig::configure()
         // __DIR__.'/tests',
     ])
     ->withSkip([
-        __DIR__ . 'app/Policies/TodoPolicy.php'
+        __DIR__ . '/app/Policies/*'
     ])
     // uncomment to reach your current PHP version
     ->withPhpSets()

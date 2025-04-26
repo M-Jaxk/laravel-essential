@@ -5,6 +5,11 @@
                 <span class="text-green-500">{{ session()->get('success') }}</span>
             </div>
         @endif
+        @if (session()->has('error'))
+            <div>
+                <span class="text-red-500">{{ session()->get('error') }}</span>
+            </div>
+        @endif
         <section class="text-center pt-6">
             <h1 class="font-bold text-4xl">Completed Todos</h1>
             <x-todo-list :todos="$completedTodos" />
