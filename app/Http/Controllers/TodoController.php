@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use Gate;
+use Exception;
 use App\Models\Todo;
 use Illuminate\Http\Request;
 use App\Action\CreateTodoAction;
@@ -43,12 +44,11 @@ final class TodoController extends Controller
     public function store(CreateTodoRequest $createTodoRequest, CreateTodoAction $createTodoAction): RedirectResponse
     {
         $data = $createTodoRequest->validated();
-        $data['completed'] = false;
-        $data['user_id'] = 2;
         try {
             $createTodoAction->execute($data);
+
             return to_route('todos.index')->with('success', 'Todo created successfully');
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return redirect()->back()->with(['error' => $exception->getMessage()]);
         }
 
@@ -78,13 +78,14 @@ final class TodoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Todo $todo,DeleteTodoAction $deleteTodoAction): RedirectResponse
+    public function destroy(Todo $todo, DeleteTodoAction $deleteTodoAction): RedirectResponse
     {
         // Gate::authorize('delete', $todo);
         try {
             $deleteTodoAction->execute($todo);
+
             return to_route('home')->with('success', 'Todo deleted successfully');
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return redirect()->back()->with(['error' => $exception->getMessage()]);
         }
     }
