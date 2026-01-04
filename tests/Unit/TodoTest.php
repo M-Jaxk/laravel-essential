@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Models\Todo;
-use App\Models\User;
 use App\Action\CreateTodoAction;
 use App\Action\DeleteTodoAction;
+use App\Models\Todo;
+use App\Models\User;
 
 it('belongs to a user', function () {
     // Arrange
@@ -24,6 +24,7 @@ it('belongs to a user', function () {
 it('can create a todo', function () {
     // Arrange
     $user = User::factory()->create();
+    // dd($user);
     $data = [
         'user_id' => $user->id,
         'title' => 'Test Todo',
@@ -60,5 +61,3 @@ it('can delete a todo', function () {
         'completed' => false,
     ]);
 });
-
-

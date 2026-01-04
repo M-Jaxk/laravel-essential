@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action;
 
-use Exception;
 use App\Models\Todo;
+use Exception;
 
 final class CreateTodoAction
 {
@@ -16,13 +16,10 @@ final class CreateTodoAction
      */
     public function execute(array $data): void
     {
-        $data['completed'] = false;
-        $data['user_id'] = 2;
+        $data['user_id'] = 1;
         $todo = Todo::create($data);
-        if (!$todo) {
+        if (! $todo) {
             throw new Exception('Something went wrong');
         }
     }
 }
-
-

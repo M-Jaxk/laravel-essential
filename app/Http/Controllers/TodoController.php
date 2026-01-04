@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use Gate;
 use Exception;
 use App\Models\Todo;
 use Illuminate\Http\Request;
 use App\Action\CreateTodoAction;
 use App\Action\DeleteTodoAction;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\CreateTodoRequest;
 
