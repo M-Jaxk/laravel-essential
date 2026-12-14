@@ -1,19 +1,13 @@
 <x-frontend.base>
-    <div class="py-10">
-        @if(session()->has('error'))
-            <div>
-                <span class="text-red-500">{{ session()->get('error') }}</span>
-            </div>
-        @endif
-        <section class="text-center pt-6">
-            <h1 class="font-bold text-4xl">Create a New Todo</h1>
+    <div class="mx-auto max-w-2xl">
+        <a href="{{ route('home') }}" class="text-sm text-indigo-300 hover:text-indigo-200">&larr; Back to tasks</a>
+        <h1 class="mt-4 text-3xl font-semibold text-white">Create a task</h1>
+        <p class="mt-2 text-slate-400">Priority is assigned automatically at the end of the selected project.</p>
 
-            <x-forms.form action="{{ route('todos.store') }}" class="mt-6" method="POST">
-                <x-forms.input label="Title" name="title" type="text" />
-                <x-forms.input label="Description" name="description" type="text" />
-                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Create</button>
-            </x-forms.form>
-
-        </section>
+        @include('todo._form', [
+            'action' => route('todos.store'),
+            'method' => 'POST',
+            'todo' => null,
+        ])
     </div>
 </x-frontend.base>

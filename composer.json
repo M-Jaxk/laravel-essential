@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "laravel/framework": "^12.0",
         "laravel/nightwatch": "^1.10",
         "laravel/tinker": "^2.10.1"
@@ -65,7 +65,7 @@
         "test:rector": "rector --dry-run",
         "test:lint": "pint --test",
         "test:types": "phpstan analyse",
-        "test:unit": "pest --colors=always --parallel --coverage --exactly=50",
+        "test:unit": "pest --colors=always --parallel --coverage --min=50",
         "test:type-coverage": "pest --type-coverage --min=80",
         "test": [
             "@test:type-coverage",

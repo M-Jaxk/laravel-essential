@@ -2,9 +2,6 @@ includes:
     - vendor/larastan/larastan/extension.neon
 parameters:
     level: 6
-    ignoreErrors:
-        - '#PHPDoc type array<int, string> of property .* is not covariant with PHPDoc type list<string> of overridden property.*#'
-        - '#Undefined variable: \$this#'
     paths:
         - app
         - config

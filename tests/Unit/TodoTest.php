@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use App\Action\CreateTodoAction;
-use App\Action\DeleteTodoAction;
+use App\Action\Task\CreateTodoAction;
+use App\Action\Task\DeleteTodoAction;
 use App\Models\Todo;
 use App\Models\User;
 
 it('belongs to a user', function () {
     // Arrange
     $user = User::factory()->create();
-    $todo = Todo::factory()->create([
+    $todo = Todo::query()->create([
         'user_id' => $user->id,
         'title' => 'Test Todo',
         'description' => 'Test Description',
@@ -24,7 +24,6 @@ it('belongs to a user', function () {
 it('can create a todo', function () {
     // Arrange
     $user = User::factory()->create();
-    // dd($user);
     $data = [
         'user_id' => $user->id,
         'title' => 'Test Todo',
@@ -32,7 +31,7 @@ it('can create a todo', function () {
         'completed' => false,
     ];
     // Action
-    (new CreateTodoAction)->execute($data);
+    app(CreateTodoAction::class)->execute($data);
 
     // Assert
     $this->assertDatabaseHas('todos', [
@@ -46,13 +45,13 @@ it('can create a todo', function () {
 
 it('can delete a todo', function () {
     $user = User::factory()->create();
-    $todo = Todo::factory()->create([
+    $todo = Todo::query()->create([
         'user_id' => $user->id,
         'title' => 'Test Todo',
         'description' => 'Test Description',
         'completed' => false,
     ]);
-    (new DeleteTodoAction)->execute($todo);
+    app(DeleteTodoAction::class)->execute($todo);
     $this->assertDatabaseMissing('todos', [
         'id' => $todo->id,
         'user_id' => $user->id,

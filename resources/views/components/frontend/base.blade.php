@@ -3,53 +3,21 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pixel Positions</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Task Manager</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-black text-white font-hanken-grotesk pb-20">
-    <div class="px-10">
-        <nav class="flex justify-between items-center py-4 border-b border-white/10">
-            <div>
-                <a href="/">
-                    <img src="{{ Vite::asset('resources/images/logo.svg') }}" alt="">
-                </a>
-            </div>
-
-            <div class="space-x-6 font-bold">
-                <x-frontend.nav-link href="/" :active="request()->is('/')">Home</x-frontend.nav-link>
-                <x-frontend.nav-link href="/jobs" :active="request()->is('jobs')">Jobs</x-frontend.nav-link>
-                <x-frontend.nav-link href="/contact" :active="request()->is('contact')">Contact</x-frontend.nav-link>
-            </div>
-
-            @auth
-                <div class="space-x-6 font-bold flex">
-                    <a href="/todos/create">Create a Todo</a>
-
-                    <form method="POST" action="/logout">
-                        @csrf
-                        @method('DELETE')
-
-                        <button>Log Out</button>
-                    </form>
-                </div>
-            @endauth
-
-            @guest
-                <div class="space-x-6 font-bold">
-                    <a href="/register">Sign Up</a>
-                    <a href="/login">Log In</a>
-                </div>
-            @endguest
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <nav class="flex items-center justify-between border-b border-slate-800 py-5">
+            <a class="text-xl font-semibold tracking-tight text-white" href="{{ route('home') }}">Task Manager</a>
+            <a class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
+                href="{{ route('todos.create') }}">New task</a>
         </nav>
 
-        <main class="mt-10 max-w-[986px] mx-auto">
+        <main class="mx-auto mt-10 max-w-4xl pb-20">
             {{ $slot }}
         </main>
     </div>
